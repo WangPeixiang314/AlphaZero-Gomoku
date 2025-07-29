@@ -41,6 +41,20 @@ python main.py --train --episodes 2000
 python main.py --train --model model.pth
 ```
 
+## 运行自对弈展示
+
+训练完成后，可以使用以下命令运行自对弈展示，观看AI与自己对弈：
+
+```bash
+python main.py --display
+```
+
+### 指定模型文件
+
+```bash
+python main.py --display --model model.pth
+```
+
 ## 项目特点
 
 1. 使用纯 numpy 实现游戏逻辑，便于 numba 加速

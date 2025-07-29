@@ -1,6 +1,0 @@
-2025-07-29 15:26:03,265 - INFO - Episode 1/1, Loss: 6.2909, Time: 71.44s
-2025-07-29 15:26:03,317 - INFO - Final model saved to model.pth
-2025-07-29 16:00:52,965 - INFO - Episode 1/5, Loss: 6.5799, Time: 96.61s
-2025-07-29 16:02:25,399 - INFO - Episode 2/5, Loss: 6.7364, Time: 92.43s
-2025-07-29 16:10:15,038 - INFO - Episode 1/1, Loss: 6.4999, Time: 57.18s
-2025-07-29 16:10:15,093 - INFO - Final model saved to model.pth

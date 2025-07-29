@@ -6,10 +6,10 @@ class Config:
     
     # MCTS配置
     C_PUCT = 1.0
-    N_PLAYOUT = 400
+    N_PLAYOUT = 1000
     
     # 训练配置
-    LEARNING_RATE = 0.001
+    LEARNING_RATE = 0.0001
     WEIGHT_DECAY = 1e-4
     BATCH_SIZE = 64
     

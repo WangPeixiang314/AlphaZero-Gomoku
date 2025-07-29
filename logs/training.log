@@ -16,3 +16,16 @@
 2025-07-29 16:42:12,847 - GomokuAI - INFO - Episode 4/5, Loss: 6.9961, Collect time: 113.67s, Train time: 0.09s, Total time: 113.75s
 2025-07-29 16:44:42,905 - GomokuAI - INFO - Episode 5/5, Loss: 7.4916, Collect time: 149.96s, Train time: 0.10s, Total time: 150.06s
 2025-07-29 16:44:42,996 - GomokuAI - INFO - Final model saved to model.pth
+2025-07-29 16:54:08,120 - GomokuAI - INFO - Initialized new model
+2025-07-29 16:55:14,555 - GomokuAI - INFO - Episode 1/5, Loss: 6.4241, Collect time: 65.63s, Train time: 0.16s, Total time: 65.80s
+2025-07-29 16:56:10,442 - GomokuAI - INFO - Episode 2/5, Loss: 5.8628, Collect time: 55.85s, Train time: 0.04s, Total time: 55.89s
+2025-07-29 16:56:31,850 - GomokuAI - INFO - Episode 3/5, Loss: 5.5752, Collect time: 21.39s, Train time: 0.02s, Total time: 21.41s
+2025-07-29 16:57:08,997 - GomokuAI - INFO - Episode 4/5, Loss: 5.6543, Collect time: 37.12s, Train time: 0.03s, Total time: 37.15s
+2025-07-29 16:57:45,705 - GomokuAI - INFO - Episode 5/5, Loss: 5.5905, Collect time: 36.68s, Train time: 0.02s, Total time: 36.71s
+2025-07-29 16:57:45,751 - GomokuAI - INFO - Final model saved to model.pth
+2025-07-29 16:58:59,156 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:14:29,491 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:14:54,447 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:17:42,158 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:19:20,410 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:20:43,767 - GomokuAI - INFO - Episode 1/200, Loss: 6.3476, Collect time: 82.11s, Train time: 0.16s, Total time: 82.28s
