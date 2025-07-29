@@ -1,13 +1,9 @@
-import torch
-import numpy as np
 import argparse
-import os
 
-from src.game.gomoku import GomokuState
-from src.network.cnn import GomokuNet
+from src.display.game_display import GomokuDisplay
 from src.training.train import Trainer
 from src.utils.config import Config
-from src.display.game_display import GomokuDisplay
+
 
 def main():
     parser = argparse.ArgumentParser(description='Train Gomoku AI with AlphaZero')
@@ -28,7 +24,7 @@ def main():
         )
         
         # 开始训练
-        trainer.learn(n_episodes=args.episodes, save_interval=Config.SAVE_INTERVAL, model_path=Config.MODEL_PATH)
+        trainer.learn(n_episodes=args.episodes, save_interval=Config.SAVE_INTERVAL)
         
     elif args.display:
         # 运行自对弈展示

@@ -18,4 +18,4 @@ class Config:
     SAVE_INTERVAL = 100
     
     # 模型保存路径
-    MODEL_PATH = "model.pth"
+    MODEL_PATH = "model/final_model.pth"

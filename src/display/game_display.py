@@ -1,9 +1,10 @@
-import pygame
-import numpy as np
-import torch
-import sys
 import os
+import sys
 import time
+
+import numpy as np
+import pygame
+import torch
 
 # 添加src目录到Python路径
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))

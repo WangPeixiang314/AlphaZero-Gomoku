@@ -1,11 +1,8 @@
 import numpy as np
-import pickle
-import os
-import time
-from collections import deque
 
 from src.game.gomoku import GomokuState
 from src.mcts.mcts import MCTS
+
 
 class SelfPlay:
     def __init__(self, policy_value_fn, c_puct=1.0, n_playout=400, board_size=15):

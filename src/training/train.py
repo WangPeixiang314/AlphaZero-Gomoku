@@ -1,15 +1,15 @@
+import os
+import time
+
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
-import os
-import pickle
-import time
 
 from src.network.cnn import GomokuNet
 from src.training.self_play import SelfPlay
 from src.utils.logger import Logger
+
 
 class Trainer:
     def __init__(self, model_path=None, board_size=15, num_channels=256, num_layers=10):

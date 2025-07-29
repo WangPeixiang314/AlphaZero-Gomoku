@@ -35,3 +35,20 @@
 2025-07-29 17:26:11,309 - GomokuAI - INFO - Episode 5/200, Loss: 7.2669, Collect time: 86.55s, Train time: 0.09s, Total time: 86.64s
 2025-07-29 17:27:49,002 - GomokuAI - INFO - Episode 6/200, Loss: 6.1753, Collect time: 97.63s, Train time: 0.06s, Total time: 97.69s
 2025-07-29 17:29:36,426 - GomokuAI - INFO - Episode 7/200, Loss: 6.8391, Collect time: 107.36s, Train time: 0.07s, Total time: 107.42s
+2025-07-29 17:41:36,582 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:42:04,431 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:42:54,289 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:43:00,786 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:43:38,700 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:43:57,554 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:45:15,404 - GomokuAI - INFO - Episode 1/2000, Loss: 6.4072, Collect time: 76.78s, Train time: 0.44s, Total time: 77.22s
+2025-07-29 17:45:15,463 - GomokuAI - INFO - Best model saved to model\best_model.pth with loss 6.4072
+2025-07-29 17:47:16,530 - GomokuAI - INFO - Initialized new model
+2025-07-29 17:48:17,579 - GomokuAI - INFO - Episode 1/2000, Loss: 6.4050, Collect time: 60.23s, Train time: 0.20s, Total time: 60.42s
+2025-07-29 17:48:17,635 - GomokuAI - INFO - Best model saved to model\best_model.pth with loss 6.4050
+2025-07-29 17:50:08,177 - GomokuAI - INFO - Episode 2/2000, Loss: 6.9738, Collect time: 110.44s, Train time: 0.10s, Total time: 110.54s
+2025-07-29 17:51:31,260 - GomokuAI - INFO - Episode 3/2000, Loss: 5.8312, Collect time: 83.03s, Train time: 0.05s, Total time: 83.08s
+2025-07-29 17:51:31,319 - GomokuAI - INFO - Best model saved to model\best_model.pth with loss 5.8312
+2025-07-29 17:52:33,899 - GomokuAI - INFO - Episode 4/2000, Loss: 5.2922, Collect time: 62.54s, Train time: 0.04s, Total time: 62.58s
+2025-07-29 17:52:33,952 - GomokuAI - INFO - Best model saved to model\best_model.pth with loss 5.2922
+2025-07-29 17:53:47,647 - GomokuAI - INFO - Episode 5/2000, Loss: 5.5951, Collect time: 73.65s, Train time: 0.04s, Total time: 73.69s
