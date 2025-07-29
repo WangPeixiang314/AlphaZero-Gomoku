@@ -19,6 +19,11 @@ class Trainer:
         # 初始化日志器
         self.logger = Logger()
         
+        # 创建model文件夹
+        self.model_dir = "model"
+        if not os.path.exists(self.model_dir):
+            os.makedirs(self.model_dir)
+        
         # 初始化网络
         if model_path and os.path.exists(model_path):
             self.net = torch.load(model_path, map_location=self.device)
@@ -31,6 +36,9 @@ class Trainer:
         
         # 优化器
         self.optimizer = optim.Adam(self.net.parameters(), lr=0.001, weight_decay=1e-4)
+        
+        # 最佳损失跟踪
+        self.best_loss = float('inf')
         
     def policy_value_fn(self, state):
         """策略价值函数"""
@@ -91,7 +99,7 @@ class Trainer:
             
         return total_loss / total_batches
     
-    def learn(self, n_episodes=1000, save_interval=100, model_path="model.pth"):
+    def learn(self, n_episodes=1000, save_interval=50):
         """学习过程"""
         self_play = SelfPlay(self.policy_value_fn, n_playout=400)
         
@@ -115,11 +123,20 @@ class Trainer:
                            f"Collect time: {collect_time:.2f}s, Train time: {train_time:.2f}s, "
                            f"Total time: {episode_time:.2f}s")
             
-            # 保存模型
+            # 保存最优模型
+            if loss < self.best_loss:
+                self.best_loss = loss
+                best_model_path = os.path.join(self.model_dir, "best_model.pth")
+                torch.save(self.net, best_model_path)
+                self.logger.info(f"Best model saved to {best_model_path} with loss {loss:.4f}")
+            
+            # 定期保存模型（每50代）
             if (i + 1) % save_interval == 0:
+                model_path = os.path.join(self.model_dir, f"model_{i+1}.pth")
                 torch.save(self.net, model_path)
                 self.logger.info(f"Model saved to {model_path}")
                 
         # 最终保存
-        torch.save(self.net, model_path)
-        self.logger.info(f"Final model saved to {model_path}")
+        final_model_path = os.path.join(self.model_dir, "final_model.pth")
+        torch.save(self.net, final_model_path)
+        self.logger.info(f"Final model saved to {final_model_path}")
