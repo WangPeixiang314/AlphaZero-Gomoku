@@ -1,7 +1,7 @@
 import math
 
 import numpy as np
-
+from src.helper.mcts_nb import expanded_nb, value_nb, ucb_score_nb, select_nb, backup_nb
 
 class MCTSNode:
     def __init__(self, state, parent=None, prior=0.0):
@@ -14,36 +14,42 @@ class MCTSNode:
         
     def expanded(self):
         """检查节点是否已扩展"""
-        return len(self.children) > 0
+        return expanded_nb(len(self.children))
     
     def value(self):
         """计算节点的平均价值"""
-        if self.visit_count == 0:
-            return 0
-        return self.value_sum / self.visit_count
+        return value_nb(self.value_sum, self.visit_count)
     
     def ucb_score(self, parent_visit_count, c_puct=1.0):
         """计算UCB分数"""
-        # Q值
-        q_value = self.value()
-        # U值
-        u_value = c_puct * self.prior * math.sqrt(parent_visit_count) / (1 + self.visit_count)
-        return q_value + u_value
+        return ucb_score_nb(self.value_sum, self.visit_count, parent_visit_count, self.prior, c_puct)
     
     def select(self, c_puct=1.0):
         """选择UCB分数最高的子节点"""
-        best_score = -float('inf')
-        best_action = -1
-        best_child = None
+        # 准备数据用于numba加速函数
+        children_visit_counts = []
+        children_value_sums = []
+        children_priors = []
         
         for action, child in self.children.items():
-            score = child.ucb_score(self.visit_count, c_puct)
-            if score > best_score:
-                best_score = score
-                best_action = action
-                best_child = child
-                
-        return best_action, best_child
+            children_visit_counts.append(child.visit_count)
+            children_value_sums.append(child.value_sum)
+            children_priors.append(child.prior)
+        
+        best_action, best_child = select_nb(
+            np.array(children_visit_counts), 
+            np.array(children_value_sums), 
+            np.array(children_priors), 
+            self.visit_count, 
+            c_puct
+        )
+        
+        # 将索引转换回实际的动作和子节点
+        if best_action == -1:
+            return -1, None
+        
+        actions = list(self.children.keys())
+        return actions[best_action], list(self.children.values())[best_child]
     
     def expand(self, action_probs):
         """扩展节点"""
@@ -57,8 +63,7 @@ class MCTSNode:
     
     def backup(self, value):
         """反向传播"""
-        self.visit_count += 1
-        self.value_sum += value
+        self.visit_count, self.value_sum = backup_nb(self.visit_count, self.value_sum, value)
         
         if self.parent:
             # 价值反转传递
@@ -108,6 +113,8 @@ class MCTS:
             
         # 计算动作概率
         act_visits = [(act, node.visit_count) for act, node in self.root.children.items()]
+        if not act_visits:
+            return [], []
         acts, visits = zip(*act_visits)
         act_probs = softmax(1.0/temp * np.log(np.array(visits) + 1e-10))
         
@@ -121,8 +128,8 @@ class MCTS:
         else:
             self.root = MCTSNode(None)
             
+from src.helper.mcts_nb import softmax_nb
+
 def softmax(x):
     """Softmax函数"""
-    probs = np.exp(x - np.max(x))
-    probs /= np.sum(probs)
-    return probs
+    return softmax_nb(x)
