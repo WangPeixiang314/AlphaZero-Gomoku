@@ -1,0 +1,17 @@
+numpy>=1.24.3
+torch>=2.0.1
+tqdm>=4.65.0
+
+PS C:\Users\wpx\Desktop\五子棋> python main.py --train --episodes 5 
+2025-07-29 16:19:58,830 - GomokuAI - INFO - Initialized new model
+Episode 1/1 finished
+2025-07-29 16:20:56,782 - GomokuAI - INFO - Episode 1/5, Loss: 6.5292, Collect time: 57.18s, Train time: 0.14s, Total time: 57.32s
+Episode 1/1 finished
+2025-07-29 16:21:54,453 - GomokuAI - INFO - Episode 2/5, Loss: 6.6824, Collect time: 57.63s, Train time: 0.04s, Total time: 57.67s
+Episode 1/1 finished
+2025-07-29 16:23:03,978 - GomokuAI - INFO - Episode 3/5, Loss: 6.5371, Collect time: 69.47s, Train time: 0.05s, Total time: 69.53s
+Episode 1/1 finished
+2025-07-29 16:24:21,106 - GomokuAI - INFO - Episode 4/5, Loss: 5.8959, Collect time: 77.08s, Train time: 0.05s, Total time: 77.13s
+Episode 1/1 finished
+2025-07-29 16:25:31,980 - GomokuAI - INFO - Episode 5/5, Loss: 5.5925, Collect time: 70.83s, Train time: 0.04s, Total time: 70.87s
+2025-07-29 16:25:32,036 - GomokuAI - INFO - Final model saved to model.pth
