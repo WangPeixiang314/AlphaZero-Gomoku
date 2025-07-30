@@ -56,7 +56,7 @@ def softmax_nb(x):
         if x[i] > max_val:
             max_val = x[i]
     
-    # 计算指数
+    # 计算指数并同时求和，减少循环次数
     exp_x = np.zeros_like(x)
     sum_exp = 0.0
     for i in range(len(x)):
@@ -64,8 +64,9 @@ def softmax_nb(x):
         sum_exp += exp_x[i]
     
     # 归一化
-    for i in range(len(x)):
-        exp_x[i] /= sum_exp
+    if sum_exp > 0:
+        for i in range(len(x)):
+            exp_x[i] /= sum_exp
     
     return exp_x
 

@@ -2,6 +2,7 @@ import numpy as np
 
 from src.game.gomoku import GomokuState
 from src.mcts.mcts import MCTS
+from src.helper.self_play_nb import calculate_rewards_nb
 
 
 class SelfPlay:
@@ -45,17 +46,12 @@ class SelfPlay:
             end, winner = state.game_end()
             if end:
                 # 计算奖励
-                rewards = []
-                for p in current_players:
-                    if winner == 0:  # 平局
-                        rewards.append(0)
-                    elif p == winner:
-                        rewards.append(1)
-                    else:
-                        rewards.append(-1)
-                        
-                return states, mcts_probs, rewards
-                
+                rewards = calculate_rewards_nb(np.array(current_players), winner)
+                return states, mcts_probs, rewards.tolist()
+            
+            # 如果游戏未结束，继续下一轮
+            # 这里不需要显式返回，循环会继续
+            
     def collect_selfplay_data(self, n_episodes=1):
         """收集自我对弈数据"""
         states, probs, rewards = [], [], []

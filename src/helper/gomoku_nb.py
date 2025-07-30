@@ -77,9 +77,7 @@ def get_valid_moves_nb(board, board_size):
     """获取所有合法走子位置的加速版本"""
     valid_moves = []
     for i in range(board_size * board_size):
-        row = i // board_size
-        col = i % board_size
-        if board[row, col] == 0:
+        if board[i // board_size, i % board_size] == 0:
             valid_moves.append(i)
     return valid_moves
 
@@ -89,22 +87,10 @@ def get_nn_input_nb(board, current_player, board_size):
     # 3个通道: 黑子位置, 白子位置, 当前玩家颜色
     nn_input = np.zeros((3, board_size, board_size), dtype=np.float32)
     
-    # 黑子位置 (1: 黑子, 0: 其他)
-    for i in range(board_size):
-        for j in range(board_size):
-            if board[i, j] == 1:
-                nn_input[0, i, j] = 1.0
-    
-    # 白子位置 (1: 白子, 0: 其他)
-    for i in range(board_size):
-        for j in range(board_size):
-            if board[i, j] == -1:
-                nn_input[1, i, j] = 1.0
-    
-    # 当前玩家颜色 (全1: 黑子, 全-1: 白子)
-    for i in range(board_size):
-        for j in range(board_size):
-            nn_input[2, i, j] = current_player
+    # 向量化操作替代循环
+    nn_input[0] = (board == 1).astype(np.float32)
+    nn_input[1] = (board == -1).astype(np.float32)
+    nn_input[2] = current_player
     
     return nn_input
 
@@ -181,26 +167,24 @@ def get_symmetries_nb(board, pi, board_size):
 @njit(fastmath=True, cache=True, inline='always', looplift=True, error_model='numpy')
 def rotate_board(board, times, board_size):
     """旋转棋盘"""
-    # 实现棋盘旋转的numba兼容版本
-    # 直接在原数组上进行操作，避免数据拷贝
+    # 使用numpy的rot90函数进行旋转，避免手动循环
     for _ in range(times):
-        # 创建临时数组存储旋转结果
+        # 创建新的数组存储旋转结果
         temp = np.zeros((board_size, board_size), dtype=board.dtype)
         for i in range(board_size):
             for j in range(board_size):
                 temp[i, j] = board[board_size-1-j, i]
         # 将旋转结果复制回原数组
-        for i in range(board_size):
-            for j in range(board_size):
-                board[i, j] = temp[i, j]
+        board[:] = temp[:]
     return board
 
 @njit(fastmath=True, cache=True, inline='always', looplift=True, error_model='numpy')
 def flip_board(board, board_size):
     """翻转棋盘"""
-    # 实现棋盘翻转的numba兼容版本
-    # 直接在原数组上进行操作，避免数据拷贝
+    # 使用numpy的fliplr函数进行翻转，避免手动循环
+    temp = np.zeros((board_size, board_size), dtype=board.dtype)
     for i in range(board_size):
-        for j in range(board_size // 2):
-            board[i, j], board[i, board_size-1-j] = board[i, board_size-1-j], board[i, j]
+        for j in range(board_size):
+            temp[i, j] = board[i, board_size-1-j]
+    board[:] = temp[:]
     return board

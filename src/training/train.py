@@ -12,30 +12,40 @@ from src.utils.logger import Logger
 
 
 class Trainer:
-    def __init__(self, model_path=None, board_size=15, num_channels=256, num_layers=10):
-        self.board_size = board_size
+    def __init__(self, model_path=None, board_size=None, num_channels=None, num_layers=None):
+        from src.utils.config import Config
+        
+        self.config = Config()
+        self.board_size = board_size or self.config.BOARD_SIZE
+        self.num_channels = num_channels or self.config.NUM_CHANNELS
+        self.num_layers = num_layers or self.config.NUM_LAYERS
+        
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         
         # 初始化日志器
         self.logger = Logger()
         
         # 创建model文件夹
-        self.model_dir = "model"
+        self.model_dir = self.config.MODEL_DIR
         if not os.path.exists(self.model_dir):
             os.makedirs(self.model_dir)
         
         # 初始化网络
         if model_path and os.path.exists(model_path):
-            self.net = torch.load(model_path, map_location=self.device)
+            self.net = torch.load(model_path, map_location=self.device, weights_only=False)
             self.logger.info(f"Loaded model from {model_path}")
         else:
-            self.net = GomokuNet(board_size, num_channels, num_layers)
+            self.net = GomokuNet(self.board_size, self.num_channels, self.num_layers)
             self.logger.info("Initialized new model")
             
         self.net.to(self.device)
         
         # 优化器
-        self.optimizer = optim.Adam(self.net.parameters(), lr=0.001, weight_decay=1e-4)
+        self.optimizer = optim.Adam(
+            self.net.parameters(), 
+            lr=self.config.LEARNING_RATE, 
+            weight_decay=self.config.WEIGHT_DECAY
+        )
         
         # 最佳损失跟踪
         self.best_loss = float('inf')
@@ -62,7 +72,8 @@ class Trainer:
             
         return action_probs, value
     
-    def train_step(self, states, probs, rewards, batch_size=64):
+    def train_step(self, states, probs, rewards, batch_size=None):
+        batch_size = batch_size or self.config.BATCH_SIZE
         """训练一步"""
         # 转换为tensor
         states_array = np.array(states)
@@ -126,17 +137,17 @@ class Trainer:
             # 保存最优模型
             if loss < self.best_loss:
                 self.best_loss = loss
-                best_model_path = os.path.join(self.model_dir, "best_model.pth")
+                best_model_path = self.config.BEST_MODEL_PATH
                 torch.save(self.net, best_model_path)
                 self.logger.info(f"Best model saved to {best_model_path} with loss {loss:.4f}")
             
-            # 定期保存模型（每50代）
+            # 定期保存模型
             if (i + 1) % save_interval == 0:
                 model_path = os.path.join(self.model_dir, f"model_{i+1}.pth")
                 torch.save(self.net, model_path)
                 self.logger.info(f"Model saved to {model_path}")
                 
         # 最终保存
-        final_model_path = os.path.join(self.model_dir, "final_model.pth")
+        final_model_path = self.config.FINAL_MODEL_PATH
         torch.save(self.net, final_model_path)
         self.logger.info(f"Final model saved to {final_model_path}")
