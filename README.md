@@ -1,3 +1,5 @@
+
+
 # AlphaZero 五子棋 AI
 
 这是一个使用 AlphaZero 框架实现的五子棋 AI 项目。项目采用深度残差卷积神经网络和蒙特卡洛树搜索（MCTS）进行自我对弈训练，能够通过自我学习不断提升棋力。
@@ -16,24 +18,31 @@
 ## 项目结构
 
 ```
-.
+AlphaGoZero_Gomoku/
+├── main.py             # 主程序入口，支持训练和展示模式
+├── README.md           # 项目说明文档
+├── requirements.txt    # 项目依赖库列表
+├── logs/
+│   └── training.log    # 训练日志文件
+├── model/
+│   └── best_model.pth   # 最优模型保存文件
 ├── src/
-│   ├── network/     # 神经网络模块
-│   ├── mcts/        # 蒙特卡洛树搜索模块
-│   ├── game/        # 游戏逻辑模块
-│   ├── training/    # 训练模块
-│   ├── display/     # 可视化展示模块
-│   └── utils/       # 工具模块
-├── model/           # 模型保存目录
-├── logs/            # 训练日志目录
-├── main.py          # 主程序入口
-├── requirements.txt # 项目依赖
-└── README.md        # 项目说明
+│   ├── display/         # 可视化模块
+│   ├── game/            # 五子棋游戏逻辑实现
+│   ├── helper/          # 使用 Numba 加速的关键函数
+│   ├── mcts/            # 蒙特卡洛树搜索实现
+│   ├── network/         # 神经网络模型定义
+│   ├── training/        # 训练相关模块
+│   └── utils/           # 工具类模块
 ```
 
-## 环境依赖(推荐)
-- Python 3.11+
-- CUDA 12.1+
+## 环境依赖（推荐）
+
+- Python 3.13
+- PyTorch 2.6
+- CUDA 12.8
+- Numba
+- Pygame
 
 ## 安装依赖
 
@@ -52,7 +61,7 @@ python main.py --train
 ### 指定训练轮数
 
 ```bash
-python main.py --train --episodes 2000
+python main.py --train --episodes 1000
 ```
 
 ### 从已有模型继续训练
@@ -72,13 +81,13 @@ python main.py --display
 ### 指定模型文件
 
 ```bash
-python main.py --display --model model/best_model.pth
+python main.py --display --model model/model_1000.pth
 ```
 
 ## 模型保存策略
 
-- **最优模型**：训练过程中损失函数最低的模型将被保存为 `model/best_model.pth`
 - **定期保存**：每训练 50 轮，模型将被保存为 `model/model_<轮数>.pth`
+- **最优模型**：训练过程中最优的模型将被保存为 `model/best_model.pth`
 - **最终模型**：训练结束后，最终模型将被保存为 `model/final_model.pth`
 
 ## 神经网络架构
@@ -106,8 +115,7 @@ python main.py --display --model model/best_model.pth
 项目内置了基于 Pygame 的可视化界面，可以实时观看 AI 自我对弈过程。界面清晰展示了棋盘状态、当前玩家和落子过程，便于观察和分析 AI 的对弈策略。
 
 ## 未来优化方向
-1. **numba 加速**：使用 numba 库对 MCTS 搜索,游戏环境等关键部分进行加速
+
+1. **numba 加速**：使用 numba 库对 MCTS 搜索、游戏环境等关键部分进行加速
 2. **并行化训练**：实现多进程并行自我对弈，提升数据收集效率
 3. **模型优化**：尝试更深的网络架构或 Transformer 架构
-4. **数据增强**：利用棋盘对称性增加训练样本多样性
-5. **超参数调优**：进一步优化学习率、MCTS 模拟次数等超参数
